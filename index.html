@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Lab · Bola dibaca pakai data</title>
+<meta name="description" content="Prediksi, rekam jejak, dan analisis sepak bola berbasis data: Premier League, Liga 1, PSMS. Jujur soal akurasi, bukan ajakan judi.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=6">
+<script>try{var t=localStorage.getItem('ss_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><img src="favicon.svg" alt="" width="32" height="32"><span>Football<b>Lab</b></span></a>
+  <nav class="links" id="links">
+    <a href="#prediksi" data-i18n="nav1">Prediksi</a><a href="#hasil" data-i18n="nav_res">Hasil</a><a href="#rekam" data-i18n="nav2">Rekam jejak</a><a href="#model" data-i18n="nav3">Model</a><a href="#analisis" data-i18n="nav4">Analisis</a><a href="#belajar" data-i18n="nav5">Belajar</a><a href="#kontak" data-i18n="nav_c">Kontak</a>
+  </nav>
+  <button class="icon-btn lang-btn" id="lang" aria-label="Language / Bahasa">EN</button>
+  <button class="icon-btn" id="theme" aria-label="Ganti tema"></button>
+  <button class="icon-btn menu" id="menu" aria-label="Menu">☰</button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="40" y="40" width="720" height="420" rx="6"/><path d="M400 40v420"/><circle cx="400" cy="250" r="64"/><rect x="40" y="150" width="110" height="200"/><rect x="650" y="150" width="110" height="200"/><rect x="40" y="200" width="44" height="100"/><rect x="716" y="200" width="44" height="100"/></g></svg>
+  </div>
+  <p class="eyebrow" data-i18n="h_eyebrow">Analisis sepak bola berbasis data</p>
+  <h1 data-i18n="h_title">Bola, dibaca <span class="grad">pakai data.</span></h1>
+  <p class="lead" data-i18n="h_lead">Prediksi pertandingan yang diuji secara jujur: kami tunjukkan kapan model benar, kapan meleset, dan seberapa jauh jaraknya dari bandar. Premier League, Liga 1, dan Liga 2 (PSMS Medan).</p>
+  <div class="cta"><a class="btn primary" href="#prediksi" data-i18n="cta1">Lihat prediksi</a><a class="btn" href="#rekam" data-i18n="cta2">Rekam jejak kami</a></div>
+  <div class="stats" id="heroStats"></div>
+</section>
+
+<section id="prediksi" class="sec">
+  <div class="sec-head"><p class="eyebrow" data-i18n="p_eye">Prediksi</p><h2 data-i18n="p_h">Pertandingan berikutnya</h2><p class="muted"><span data-i18n="p_sub">Peluang menang / seri / kalah dari model, diperbarui otomatis tiap hari. Update terakhir:</span> <span id="updated">…</span></p></div>
+  <div class="tabs" id="leagueTabs" role="tablist"></div>
+  <div class="league-info" id="leagueInfo"></div>
+  <div class="cards" id="fixtures"></div>
+</section>
+
+<section id="hasil" class="sec">
+  <div class="sec-head"><p class="eyebrow" data-i18n="res_eye">Hasil</p><h2 data-i18n="res_h">Hasil & klasemen terbaru</h2><p class="muted"><span data-i18n="res_sub">Diperbarui otomatis tiap hari dari sumber publik. PSMS disorot hijau. Update terakhir:</span> <span id="resUpdated">…</span></p></div>
+  <div class="tabs" id="resTabs" role="tablist"></div>
+  <div class="grid2" id="resBody"></div>
+</section>
+
+<section id="rekam" class="sec">
+  <div class="sec-head"><p class="eyebrow" data-i18n="r_eye">Rekam jejak</p><h2 data-i18n="r_h">Prediksi kami vs kenyataan</h2><p class="muted" data-i18n="r_sub">Setiap prediksi dipublikasikan sebelum laga, lalu dievaluasi apa adanya. Skor Brier makin kecil makin bagus (tebak acak = 0,67).</p></div>
+  <div class="score-row" id="scoreRow"></div>
+  <div class="ledger" id="ledger"></div>
+</section>
+
+<section id="model" class="sec">
+  <div class="sec-head"><p class="eyebrow" data-i18n="m_eye">Model & uji mundur</p><h2 data-i18n="m_h">Seberapa pintar model ini?</h2><p class="muted"><span data-i18n="m_sub1">Diuji pada</span> <b id="btN">760</b> <span data-i18n="m_sub2">pertandingan Premier League yang tidak pernah dilihat model (Agu 2023 – Mei 2025), dilatih ulang tiap bulan hanya dari masa lalu.</span></p></div>
+  <div class="grid2">
+    <div class="panel"><h3 data-i18n="m_ll">Log loss <small>(makin kecil makin bagus)</small></h3><div id="chartLL"></div></div>
+    <div class="panel"><h3 data-i18n="m_acc">Akurasi tebakan hasil</h3><div id="chartAcc"></div></div>
+  </div>
+  <div class="callout" data-i18n="m_call"><b>Kesimpulan jujur:</b> model belajar banyak (jauh lebih baik dari tebakan acak), tetapi <b>tidak ada yang mengalahkan odds bandar</b>. Itu hasil yang wajar, dan justru intinya: tolok ukur yang adil lebih penting daripada angka yang tampak bagus.</div>
+  <div class="grid2">
+    <div class="panel"><h3 data-i18n="m_home">Keunggulan kandang per musim <small>(% menang tuan rumah)</small></h3><div id="chartHome"></div></div>
+    <div class="panel"><h3 data-i18n="m_over">Tim yang melampaui ekspektasi pasar <small>(selisih poin)</small></h3><div id="chartOver"></div></div>
+  </div>
+  <p class="links-row"><a class="btn" href="model-dashboard.html" data-i18n="m_dash">Dasbor teknis (English)</a><a class="btn" href="https://github.com/andriarezki/football-predictor" target="_blank" rel="noopener" data-i18n="m_gh">Kode sumber di GitHub</a></p>
+</section>
+
+<section id="analisis" class="sec">
+  <div class="sec-head"><p class="eyebrow" data-i18n="a_eye">Analisis</p><h2 data-i18n="a_h">Arsip konten analisis</h2><p class="muted" data-i18n="a_sub">Kartu prediksi dan evaluasi yang pernah kami bagikan. Ketuk untuk memperbesar.</p></div>
+  <div class="gallery" id="gallery"></div>
+  <p class="more-row"><button class="btn" id="galMore" type="button" hidden></button></p>
+</section>
+
+<section id="belajar" class="sec">
+  <div class="sec-head"><p class="eyebrow" data-i18n="b_eye">Belajar</p><h2 data-i18n="b_h">Cara kami belajar analitik bola</h2></div>
+  <div class="grid2">
+    <a class="panel link" href="https://andriarezki.tech/belajar/"><h3 data-i18n="b1_h">Catatan belajar terbuka</h3><p class="muted" data-i18n="b1_p">Studi kasus La Liga dengan data terbuka StatsBomb dan notebook scraping yang etis. Dicatat tiap sesi belajar.</p><span class="more" data-i18n="b1_m">Buka catatan →</span></a>
+    <a class="panel link" href="https://github.com/andriarezki/football-predictor" target="_blank" rel="noopener"><h3 data-i18n="b2_h">Proyek open source</h3><p class="muted" data-i18n="b2_p">Pipeline lengkap: SQL, fitur Elo, model Poisson, uji mundur tanpa kebocoran data, 8 tes otomatis, CI.</p><span class="more" data-i18n="b2_m">Lihat di GitHub →</span></a>
+  </div>
+</section>
+<section id="kontak" class="sec">
+  <div class="panel contact">
+    <p class="eyebrow" data-i18n="c_eye">Kerja sama</p>
+    <h2 data-i18n="c_h">Mau kolaborasi?</h2>
+    <p class="muted" data-i18n="c_p">Klub, media, content creator, atau komunitas yang butuh analisis dan prediksi sepak bola berbasis data: ngobrol langsung dengan saya.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.instagram.com/andriarezki" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" href="https://www.linkedin.com/in/andriarezki" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/andriarezki" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot2">
+  <div class="f-in">
+    <div class="f-row">
+      <a class="logo" href="#top"><img src="favicon.svg" alt="" width="38" height="38"><span>Football<b>Lab</b></span></a>
+      <nav class="f-links" aria-label="Footer">
+        <a href="#prediksi" data-i18n="nav1">Prediksi</a><a href="#hasil" data-i18n="nav_res">Hasil</a><a href="#rekam" data-i18n="nav2">Rekam jejak</a><a href="#model" data-i18n="nav3">Model</a><a href="#analisis" data-i18n="nav4">Analisis</a>
+      </nav>
+    </div>
+    <div class="f-bot">
+      <p class="card-note"><span class="ycard" aria-hidden="true"></span><span><b data-i18n="f_card">Bukan ajakan berjudi.</b> <span data-i18n="f1">Semua prediksi hanya untuk belajar dan hiburan; tidak ada model di sini yang mengalahkan bandar.</span> <span class="src" data-i18n="f_src">Data: football-data.co.uk, Wikipedia, ileague.id, StatsBomb Open Data.</span></span></p>
+      <p class="card-note"><span><span class="src" data-i18n="f_logo">Logo dan nama klub adalah milik masing-masing pemiliknya, dipakai hanya untuk identifikasi. Football Lab adalah proyek independen, tidak berafiliasi dengan atau didukung klub maupun liga mana pun.</span></span></p>
+      <p class="copy">© <span id="yr"></span> Football Lab · <a href="https://andriarezki.tech">Andria Rezki</a></p>
+      <a class="totop" href="#top" data-i18n="f_top">↑ Kick off</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mm" id="mm" hidden role="dialog" aria-modal="true"><div class="mmc"><button class="icon-btn" id="mmx" aria-label="Close">✕</button><div id="mmBody"></div></div></div>
+<div class="lightbox" id="lb" hidden><button class="icon-btn" id="lbx" aria-label="Tutup" data-i18n-aria="close">✕</button><img id="lbimg" alt=""></div>
+<script src="app.js?v=6"></script>
+</body>
+</html>
